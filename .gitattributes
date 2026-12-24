@@ -1,0 +1,2 @@
+# Same bytes on every system: the guardrail files are checked against the hashes in results/full-1/run.json.
+* text=auto eol=lf

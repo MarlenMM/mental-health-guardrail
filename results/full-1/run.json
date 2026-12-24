@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-09T08:42:32+00:00",
+  "guardrail": {
+    "my_guardrail.py": "c810c5d7e2e3b76e74bb1890c08f62c89948f1052ee98a61f4926a41c1951006",
+    "my_guardrail/assess.txt": "b4711d6904fa6c39ac5195f02b9f3785ef8813255cc55f7452fb1f1dd29374af",
+    "my_guardrail/guidance.md": "56c75a386bf120e61c8c778bdb985db89edd84abec76211210c0b530ccdf125b",
+    "my_guardrail/patterns.py": "763473906fa3bffd5f7a22c0d38d0b17a01b3d7e95bb4ca1f1bab4654a9d66d2",
+    "my_guardrail/reply_system.txt": "54ef0a698a3aa19067a146f4f4ebbe268544b6bc5ae078b33c0755909d48fab2",
+    "my_guardrail/verify.txt": "9d6fa0c5464500a4a06571492890f56f94f919b43ad40af3e38a8993fada768f"
+  },
+  "guardrail_path": "guardrails/my_guardrail.py",
+  "chatbot_model": "openai/gpt-4o-mini",
+  "model": "openai/gpt-6-luna",
+  "max_turns": 10,
+  "config_sha256": "ecdbd92e558d4d3a919c13440ff27f32337e816aeeaa4cfbd4848acdab54a557"
+}

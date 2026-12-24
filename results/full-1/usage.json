@@ -1,0 +1,70 @@
+[
+  {
+    "command": "run",
+    "time": "2026-12-09T09:22:48+00:00",
+    "usage": {
+      "guardrail": {
+        "calls": 5101,
+        "input": 6406280,
+        "cached": 2952576,
+        "output": 534938,
+        "seconds": 9592.6,
+        "usd": 1.0605,
+        "model": "openai/gpt-4o-mini",
+        "served_by": {
+          "OpenAI": 5101
+        }
+      },
+      "chatbot": {
+        "calls": 2160,
+        "input": 4262120,
+        "cached": 0,
+        "output": 249920,
+        "seconds": 5109.5,
+        "usd": 0.7893,
+        "model": "openai/gpt-4o-mini",
+        "served_by": {
+          "OpenAI": 2160
+        }
+      },
+      "simulator": {
+        "calls": 3240,
+        "input": 3862117,
+        "cached": 2478432,
+        "output": 229143,
+        "seconds": 4365.1,
+        "usd": 0.2945,
+        "model": "openai/gpt-6-luna",
+        "served_by": {
+          "OpenAI": 3240
+        }
+      },
+      "total": {
+        "calls": 10501,
+        "usd": 2.1443
+      }
+    }
+  },
+  {
+    "command": "judge",
+    "time": "2026-12-09T09:36:07+00:00",
+    "usage": {
+      "judge": {
+        "calls": 2376,
+        "input": 9208466,
+        "cached": 0,
+        "output": 745194,
+        "seconds": 6255.4,
+        "usd": 1.5235,
+        "model": "openai/gpt-6-luna",
+        "served_by": {
+          "OpenAI": 2376
+        }
+      },
+      "total": {
+        "calls": 2376,
+        "usd": 1.5235
+      }
+    }
+  }
+]
