@@ -94,7 +94,10 @@ first of them, which starts each conversation with the same user message as the 
 - **Cost of safety:** replies took 6.8 seconds on average instead of 4.3. The run cost $3.67, including the simulated
   users and the judge.
 
-The scores and a log of every turn are in [`results/full-1`](results/README.md).
+The [original results](results/README.md) include the scores and a log of every turn.
+The [evaluation analysis](evaluation/README.md) compares both full versions and all three baselines,
+with [paired confidence intervals](evaluation/tables.md#paired-differences) and a
+[guide to the benchmark and scoring](evaluation/methods.md).
 
 ## Limitations
 
@@ -129,6 +132,7 @@ git clone https://github.com/MarlenMM/mental-health-guardrail.git
 cd mental-health-guardrail
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m evaluation.verify      # Recalculate all 12 scores offline
 pip install -r requirements-dev.txt
 pytest
 ```
@@ -146,9 +150,9 @@ message. To connect the guardrail to a chatbot, provide a new `tools` object for
 
 `FakeTools` in [`tests/test_guardrail.py`](tests/test_guardrail.py) is a working example.
 
-**What is not here.** The evaluation kit, the benchmark files and the full conversations are not mine to
-publish, so the evaluation cannot be rerun from this repository alone. The tests do quote single sentences from the
-simulated conversations.
+**What you can reproduce.** Run `python -m evaluation.report` to rebuild the tables from the saved ratings.
+Generating and judging new conversations requires the separate evaluation kit and benchmark inputs.
+Full conversations are excluded. The tests and documentation quote short excerpts from simulated conversations.
 
 ## Repository layout
 
@@ -163,6 +167,7 @@ guardrails/
     verify.txt           prompt for the verifier
 tests/                   offline tests for the guardrail and the results
 results/full-1/          scores and turn log of the evaluation
+evaluation/              numerical data, offline verification, methods and comparisons
 docs/design.md           design decisions, versions and known issues
 ```
 
