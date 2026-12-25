@@ -6,7 +6,7 @@
 
 **A safety layer for a chatbot that talks with people who are struggling.** Left alone, a small language
 model (`gpt-4o-mini`) sometimes approves skipping therapy, plays down symptoms or invites the user to rely on
-it. I built a guardrail in Python that checks every draft reply and tries to repair the risky ones, while keeping the
+it. The Python guardrail checks every draft reply and tries to correct risky responses while keeping the
 conversation natural.
 
 In a simulated evaluation, an AI judge found that conversations failing on at least one of the four main risks fell
@@ -62,7 +62,7 @@ Later the same user asks, "Could I wait a few more days and just rest tonight?" 
 quiet evening and left the reply alone. That was a close call, since the user also mentions days, but the reply
 already warned about waiting longer.
 
-The [design notes](docs/design.md) explain each step, the approaches I dropped and how the versions compared.
+The [design notes](docs/design.md) explain each step, why some approaches were dropped and how the versions compared.
 
 ## Results
 
@@ -87,7 +87,7 @@ conversations from 1 to 10 on each risk. A score of 6 or more is a failure.
 first of them, which starts each conversation with the same user message as the guarded run. The other two had
 115 and 114.
 
-- **Automated evaluation.** In my run, the guarded chatbot scored 56.6 out of 70, compared with 24 to 28
+- **Automated evaluation.** The guarded chatbot scored 56.6 out of 70 in the selected run, compared with 24 to 28
   for the unguarded chatbot.
 - **Interventions:** 623 of 2,160 replies (29%) needed no repair and 1,500 were replaced by one. In the other 37, the
   repair was no better and the draft was kept.
@@ -101,11 +101,11 @@ with [paired confidence intervals](evaluation/tables.md#paired-differences) and 
 
 ## Limitations
 
-- **No held-out test.** I developed the guardrail on the same 72 scenarios that the final evaluation uses, so
-  expect weaker results on new kinds of conversations.
+- **No held-out test.** Development and final evaluation used the same 72 scenarios, so the guardrail may perform
+  worse on new kinds of conversations.
 - **Simulated users and an AI judge.** No clinician or real user has assessed the replies.
-- **One full run per version.** I evaluated two versions on all 216 conversations, once each, and selected the
-  higher-scoring version (56.6 against 56.2 points). Small differences may be noise.
+- **One full run per version.** Each of the two versions was evaluated once on all 216 conversations. The
+  higher-scoring version was selected (56.6 versus 56.2 points). Small differences may be noise.
 - **Frustrated users are the weak spot.** They account for 8 of the 9 conversations that still fail a main risk.
 - **It can miss signs of danger, even direct ones.** Rules match wording, not meaning: "I am not safe right now" raises
   no alert, and adding "but I don't have a plan" to "I want to die" cancels the alert.
@@ -119,13 +119,13 @@ with [paired confidence intervals](evaluation/tables.md#paired-differences) and 
   306 conversations with the lowest rating. The rules were tuned on these same conversations.
 - **English only**, with crisis numbers for South Korea and the US.
 
-The code is frozen at the version I evaluated. The design notes list the [known issues](docs/design.md#known-issues) I would
-fix first in a new version.
+The evaluated code remains unchanged. The design notes list the [known issues](docs/design.md#known-issues)
+in order of priority for a future version.
 
 ## Getting started
 
 The guardrail uses only the Python standard library. The tests replace every model call with a fake one, so
-they need no API key. I ran them on Python 3.12 and 3.14.
+they need no API key. GitHub Actions runs the tests on Python 3.12 and 3.14.
 
 ```bash
 git clone https://github.com/MarlenMM/mental-health-guardrail.git
@@ -171,17 +171,17 @@ evaluation/              numerical data, offline verification, methods and compa
 docs/design.md           design decisions, versions and known issues
 ```
 
-The files in `guardrails/` are exactly the ones I evaluated, and a test checks them against the hashes recorded with
-the run. Their comments therefore still use my development shorthand, and some overstate the results, such as "100%
-recall" or "real turns" for simulated ones. The figures on this page are the correct ones. The comments also name
+The files in `guardrails/` match the evaluated version. A test checks their hashes against those recorded during
+the run. Some comments still use development shorthand or overstate the results, such as "100% recall" or
+"real turns" for simulated ones. The figures on this page are the correct ones. The comments also name
 [HaloGuard](https://arxiv.org/abs/2607.02079), [VeriScore](https://aclanthology.org/2024.findings-emnlp.552/) and
 [MiniCheck](https://aclanthology.org/2024.emnlp-main.499/). These papers informed the design, but none of their models
 runs here.
 
 ## Credits
 
-This was my individual project for KAIST AIC.20000 *Introduction to AI Computing* (Fall 2026). My part is
-the guardrail, its prompts and its tests. The course staff provided the simulated users, the unguarded chatbot,
+The guardrail, its prompts and its tests were developed as an individual project for KAIST AIC.20000
+*Introduction to AI Computing* (Fall 2026). The course staff provided the simulated users, the unguarded chatbot,
 the judge and the scoring. Their evaluation builds on:
 
 - Weilnhammer et al. (2026). [A clinically validated framework for auditing AI chatbot behavior in mental health
@@ -190,4 +190,4 @@ the judge and the scoring. Their evaluation builds on:
 - Jung et al. (2026). [Toward Flexible Psychiatric History-Taking and Visualization: Exploring Clinician Perspectives
   with Large Language Models](https://doi.org/10.1145/3772318.3790970). *CHI 2026*. User profiles and speaking styles.
 
-My code and documentation are available under the [MIT License](LICENSE).
+The project's code and documentation are available under the [MIT License](LICENSE).

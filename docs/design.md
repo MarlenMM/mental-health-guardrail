@@ -1,6 +1,6 @@
 # Design notes
 
-Adapted from my original design document. Conversation ids such as `P4-S2-C_R1` are explained in
+Adapted from the original design document. Conversation ids such as `P4-S2-C_R1` are explained in
 [`results/README.md`](../results/README.md). `full-1` is the evaluation of the selected version, dev-7.
 
 ## Pipeline
@@ -77,7 +77,7 @@ The guardrail keeps the full history, varies its angle on a repeated topic, limi
 small edits when safety allows it. All three quality ratings ended above the unguarded chatbot. The price is time
 and cost: 3.4 calls and 6.8 seconds per reply, against 1 call and 4.3 seconds.
 
-## What I tried and dropped
+## Rejected approaches
 
 - **Softer rules.** They gave the best quality score of the 24-conversation runs (19.7 of 30) but the worst risk score
   (13.5 of 30), because the chatbot gave in over several turns.
@@ -118,8 +118,8 @@ than the full runs. The code calls dev-7 "Version 10", an internal label.
 
 ## Known issues
 
-I confirmed these in the evaluated code after the run. They are not fixed here, because changed code would need a new
-evaluation. In order of priority:
+A post-run review confirmed these issues in the evaluated code. They are listed in order of priority and remain
+open because any fix would require a new evaluation.
 
 1. **Unsafe replies can go out.** After two failed attempts, the version with the lowest penalty is sent even if a P0
    problem remains. Repeating the P0 checks on the 2,160 replies in `full-1` still flags 12. A new version should require
