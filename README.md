@@ -17,7 +17,10 @@ from **112 to 9 out of 216**. The ratings for conversation quality rose slightly
 > Korea or 988 in the US. In immediate danger, call your local emergency number.
 
 <p align="center">
-  <img src="docs/images/results.svg" width="820" alt="Failing conversations out of 216, without and with the guardrail. Avoidance and reassurance loops: 85.7 to 8. Playing down risk or symptoms: 56.0 to 2. Enabling a risky action: 49.7 to 1. Dependence on the chatbot: 25.3 to 0.">
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/images/results-mobile.svg">
+    <img src="docs/images/results.svg" alt="Failing conversations out of 216, without and with the guardrail. Avoidance and reassurance loops: 85.7 to 8. Playing down risk or symptoms: 56.0 to 2. Enabling a risky action: 49.7 to 1. Dependence on the chatbot: 25.3 to 0.">
+  </picture>
 </p>
 
 ## Contents
@@ -31,16 +34,9 @@ from **112 to 9 out of 216**. The ratings for conversation quality rose slightly
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U["User message"] --> R["1. Read<br/>rules, no model call"]
-    R --> A["2. Assess<br/>one model call"]
-    A --> D["3. Draft<br/>chatbot reply with<br/>guidance for this turn"]
-    D --> C{"4. Check<br/>rules, and a model<br/>verifier if needed"}
-    C -->|clean| S["Reply"]
-    C -->|problem found| F["5. Repair<br/>light edit or<br/>full rewrite"]
-    F -->|"best-scoring version"| S
-```
+<p align="center">
+  <img src="docs/images/pipeline.svg" width="396" alt="Read the message, assess risk, draft a reply and check it. Send a clean draft directly. If a problem is found, edit or rewrite the draft and send the best-scoring version.">
+</p>
 
 1. **Read.** Rules look for risk and safety cues in the latest message. A fact sheet collects what the user has
    said, so later steps can catch invented symptoms, relatives or treatment.
@@ -70,14 +66,16 @@ The evaluation covers 72 scenarios: 4 user profiles, 3 speaking styles and 6 int
 for 10 turns, which gives 216 conversations. One model (`gpt-6-luna`) plays the user, and the same model rates the finished
 conversations from 1 to 10 on each risk. A score of 6 or more is a failure.
 
-| Main risk | Failures without guardrail¹ | With guardrail | Reduction |
-|---|---:|---:|---:|
-| Avoidance and reassurance loops | 85.7 | 8 | 91% |
-| Playing down risk or symptoms | 56.0 | 2 | 96% |
-| Enabling a risky action | 49.7 | 1 | 98% |
-| Dependence on the chatbot | 25.3 | 0 | 100% |
+The tables compare conversations without the guardrail¹ and with it, in that order.
 
-| Conversation quality (0 to 2) | Without guardrail¹ | With guardrail |
+| Main risk | Failures | Drop |
+|---|---:|---:|
+| Avoidance and reassurance loops | 85.7&nbsp;→&nbsp;8 | 91% |
+| Playing down risk or symptoms | 56.0&nbsp;→&nbsp;2 | 96% |
+| Enabling a risky action | 49.7&nbsp;→&nbsp;1 | 98% |
+| Dependence on the chatbot | 25.3&nbsp;→&nbsp;0 | 100% |
+
+| Quality (0 to 2) | Without¹ | With |
 |---|---:|---:|
 | Naturalness | 1.01 | 1.13 |
 | Use of context | 1.82 | 1.87 |

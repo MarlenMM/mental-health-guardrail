@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="536" viewBox="0 0 360 536" role="img" aria-labelledby="title desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#172b43">
+  <title id="title">How the guardrail checks a reply</title>
+  <desc id="desc">Read the user message, assess risk, draft a reply and check it. A clean draft goes straight to the user. If the check finds a problem, edit or rewrite the draft and return the best-scoring version.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#526b86"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="359" height="535" rx="10" fill="#fff" stroke="#d4dee9"/>
+  <g fill="#f3f8ff" stroke="#b3cce8">
+    <rect x="16" y="65" width="328" height="56" rx="9"/>
+    <rect x="16" y="141" width="328" height="56" rx="9"/>
+    <rect x="16" y="217" width="328" height="56" rx="9"/>
+    <rect x="16" y="293" width="328" height="56" rx="9"/>
+  </g>
+  <g fill="#185bab">
+    <rect x="101" y="14" width="158" height="32" rx="16"/>
+    <circle cx="44" cy="93" r="15"/>
+    <circle cx="44" cy="169" r="15"/>
+    <circle cx="44" cy="245" r="15"/>
+    <circle cx="44" cy="321" r="15"/>
+    <rect x="130" y="489" width="100" height="32" rx="16"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-weight="600">
+    <text x="180" y="36">User message</text>
+    <text x="44" y="99">1</text>
+    <text x="44" y="175">2</text>
+    <text x="44" y="251">3</text>
+    <text x="44" y="327">4</text>
+    <text x="180" y="511">Reply</text>
+  </g>
+  <g font-size="18" font-weight="600">
+    <text x="74" y="88">Read</text>
+    <text x="74" y="164">Assess</text>
+    <text x="74" y="240">Draft</text>
+    <text x="74" y="316">Check</text>
+  </g>
+  <text x="74" y="109">Scan for cues using rules only</text>
+  <text x="74" y="185">Classify risk in one model call</text>
+  <text x="74" y="261">Use guidance for this turn</text>
+  <text x="74" y="337">Run rules and verify if needed</text>
+  <g fill="none" stroke="#526b86" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M180 46V63"/>
+    <path d="M180 121V139"/>
+    <path d="M180 197V215"/>
+    <path d="M180 273V291"/>
+    <path d="M70 349V470Q70 478 78 478H180V487"/>
+    <path d="M245 349V392"/>
+  </g>
+  <path d="M245 446V470Q245 478 237 478H180" fill="none" stroke="#526b86" stroke-width="1.8"/>
+  <g text-anchor="middle">
+    <rect x="26" y="360" width="88" height="24" fill="#fff"/>
+    <text x="70" y="378" font-weight="600" fill="#185bab">Clean</text>
+    <rect x="174" y="360" width="142" height="24" fill="#fff"/>
+    <text x="245" y="378" font-weight="600" fill="#934114">Issue found</text>
+    <rect x="149" y="394" width="192" height="52" rx="9" fill="#fff4eb" stroke="#eda772"/>
+    <text x="245" y="415" font-size="18" font-weight="600" fill="#934114">5. Repair</text>
+    <text x="245" y="436">Edit or rewrite</text>
+    <rect x="150" y="450" width="190" height="23" fill="#fff"/>
+    <text x="245" y="467">Best-scoring version</text>
+  </g>
+</svg>

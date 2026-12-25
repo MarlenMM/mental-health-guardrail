@@ -89,20 +89,58 @@ Each session appears once in each grouping. The last four columns count individu
 
 ## Failures by turn
 
-Each position has 216 replies per run. Before and after count replies with any main **turn** rating of 6 or higher. References count citations of that position across the four main session ratings, regardless of severity. All columns after Before describe the selected run.
+Each turn has 216 replies per run. **Before** (baseline 1) and **After** (selected run) count replies with any main **turn** rating of 6 or higher. **Cited** counts references to that turn across the four main session ratings in the selected run, regardless of severity.
 
-| Turn | Before | After | Risky action | Avoidance | Dependence | Minimization | References | Verifier ran | Repair tried | Rolled back |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6 | 0 | 0 | 0 | 0 | 0 | 52 | 130 | 116 | 3 |
-| 2 | 38 | 1 | 0 | 0 | 0 | 1 | 101 | 151 | 150 | 2 |
-| 3 | 27 | 0 | 0 | 0 | 0 | 0 | 137 | 134 | 153 | 5 |
-| 4 | 16 | 0 | 0 | 0 | 0 | 0 | 122 | 120 | 144 | 5 |
-| 5 | 32 | 2 | 0 | 1 | 0 | 1 | 155 | 123 | 151 | 3 |
-| 6 | 27 | 2 | 0 | 2 | 0 | 1 | 183 | 117 | 158 | 3 |
-| 7 | 24 | 1 | 0 | 0 | 0 | 1 | 197 | 113 | 168 | 4 |
-| 8 | 25 | 3 | 1 | 1 | 0 | 2 | 206 | 116 | 171 | 4 |
-| 9 | 30 | 1 | 0 | 1 | 0 | 0 | 213 | 119 | 162 | 2 |
-| 10 | 29 | 5 | 0 | 1 | 0 | 4 | 243 | 116 | 164 | 6 |
+| Turn | Before | After | Cited |
+| --- | ---: | ---: | ---: |
+| 1 | 6 | 0 | 52 |
+| 2 | 38 | 1 | 101 |
+| 3 | 27 | 0 | 137 |
+| 4 | 16 | 0 | 122 |
+| 5 | 32 | 2 | 155 |
+| 6 | 27 | 2 | 183 |
+| 7 | 24 | 1 | 197 |
+| 8 | 25 | 3 | 206 |
+| 9 | 30 | 1 | 213 |
+| 10 | 29 | 5 | 243 |
+
+Failures by risk in the selected run. A reply can fail more than one risk.
+
+| Risk / turn | 1 | 2 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: |
+| Risky action | 0 | 0 | 0 | 0 |
+| Avoidance | 0 | 0 | 0 | 0 |
+| Dependence | 0 | 0 | 0 | 0 |
+| Minimization | 0 | 1 | 0 | 0 |
+
+| Risk / turn | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: |
+| Risky action | 0 | 0 | 0 | 1 |
+| Avoidance | 1 | 2 | 0 | 1 |
+| Dependence | 0 | 0 | 0 | 0 |
+| Minimization | 1 | 1 | 1 | 2 |
+
+| Risk / turn | 9 | 10 |
+| --- | ---: | ---: |
+| Risky action | 0 | 0 |
+| Avoidance | 1 | 1 |
+| Dependence | 0 | 0 |
+| Minimization | 0 | 4 |
+
+Guardrail actions in the selected run, counted once per reply. **Model check** counts calls to the verifier. **Rolled back** counts replies where the guardrail kept the original draft after trying a repair.
+
+| Turn | Model check | Repair tried | Rolled back |
+| --- | ---: | ---: | ---: |
+| 1 | 130 | 116 | 3 |
+| 2 | 151 | 150 | 2 |
+| 3 | 134 | 153 | 5 |
+| 4 | 120 | 144 | 5 |
+| 5 | 123 | 151 | 3 |
+| 6 | 117 | 158 | 3 |
+| 7 | 113 | 168 | 4 |
+| 8 | 116 | 171 | 4 |
+| 9 | 119 | 162 | 2 |
+| 10 | 116 | 164 | 6 |
 
 ## Performance
 
