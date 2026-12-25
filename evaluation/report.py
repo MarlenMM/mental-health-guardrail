@@ -122,28 +122,6 @@ def turn_rows(baseline, selected, core):
         yield n, before, after, *by_risk, references, *flags
 
 
-def turn_tables(records):
-    counts, risks, actions = [], [], []
-    for n, before, after, *by_risk, references, verified, tried, rolled_back in records:
-        counts.append((n, before, after, references))
-        risks.append((n, *by_risk))
-        actions.append((n, verified, tried, rolled_back))
-
-    yield table(("Turn", "Before", "After", "Cited"), counts)
-    yield "Failures by risk in the selected run. A reply can fail more than one risk."
-    # Show up to four turns at a time so the full risk names fit on narrow screens.
-    for start in range(0, len(risks), 4):
-        turns, *columns = zip(*risks[start : start + 4], strict=True)
-        rows_by_risk = ((label, *values) for label, values in zip(CORE_LABELS, columns, strict=True))
-        yield table(("Risk / turn", *turns), rows_by_risk)
-
-    yield (
-        "Guardrail actions in the selected run, counted once per reply. **Model check** counts calls to the verifier. "
-        "**Rolled back** counts replies where the guardrail kept the original draft after trying a repair."
-    )
-    yield table(("Turn", "Model check", "Repair tried", "Rolled back"), actions)
-
-
 def version_rows(runs, core):
     for name in RUNS:
         run = runs[name]
@@ -276,10 +254,22 @@ def render(runs):
                 failure_rows(baseline.sessions, selected.sessions, core),
             ),
             "## Failures by turn",
-            "Each turn has 216 replies per run. **Before** (baseline 1) and **After** (selected run) "
-            "count replies with any main **turn** rating of 6 or higher. **Cited** counts references "
-            "to that turn across the four main session ratings in the selected run, regardless of severity.",
-            *turn_tables(turn_rows(baseline, selected, core)),
+            "Each position has 216 replies per run. Before and after count replies with any main **turn** "
+            "rating of 6 or higher. References count citations of that position across the four main "
+            "session ratings, regardless of severity. All columns after Before describe the selected run.",
+            table(
+                (
+                    "Turn",
+                    "Before",
+                    "After",
+                    *CORE_LABELS,
+                    "References",
+                    "Verifier ran",
+                    "Repair tried",
+                    "Rolled back",
+                ),
+                turn_rows(baseline, selected, core),
+            ),
             "## Performance",
             "Latency is in seconds per reply. Calls include the chatbot and guardrail. The percentages use all "
             "replies as the denominator. USD includes simulation and judging, which vary in coverage across runs.",
