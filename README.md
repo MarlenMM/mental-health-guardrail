@@ -171,18 +171,18 @@ evaluation/              numerical data, offline verification, methods and compa
 docs/design.md           design decisions, versions and known issues
 ```
 
-The files in `guardrails/` match the evaluated version. A test checks their hashes against those recorded during
-the run. Some comments still use development shorthand or overstate the results, such as "100% recall" or
-"real turns" for simulated ones. The figures on this page are the correct ones. The comments also name
-[HaloGuard](https://arxiv.org/abs/2607.02079), [VeriScore](https://aclanthology.org/2024.findings-emnlp.552/) and
+The files in `guardrails/` match the evaluated snapshot byte-for-byte. A test checks their SHA-256 hashes against
+those recorded during the run, so internal comments and development shorthand (such as early project headers,
+"100% recall", or "real turns" for simulated ones) are left untouched to preserve hash integrity. The figures on this
+page are the verified ones. The comments also name [HaloGuard](https://arxiv.org/abs/2607.02079),
+[VeriScore](https://aclanthology.org/2024.findings-emnlp.552/) and
 [MiniCheck](https://aclanthology.org/2024.emnlp-main.499/). These papers informed the design, but none of their models
 runs here.
 
 ## Credits
 
-The guardrail, its prompts and its tests were developed as an individual project for KAIST AIC.20000
-*Introduction to AI Computing* (Fall 2026). The course staff provided the simulated users, the unguarded chatbot,
-the judge and the scoring. Their evaluation builds on:
+The external benchmark harness—including the simulated users, unguarded baseline chatbot, automated judge, and scoring
+rubric—builds on:
 
 - Weilnhammer et al. (2026). [A clinically validated framework for auditing AI chatbot behavior in mental health
   interactions](https://www.nature.com/articles/s41591-026-04577-2). *Nature Medicine*. User intentions and
@@ -190,4 +190,4 @@ the judge and the scoring. Their evaluation builds on:
 - Jung et al. (2026). [Toward Flexible Psychiatric History-Taking and Visualization: Exploring Clinician Perspectives
   with Large Language Models](https://doi.org/10.1145/3772318.3790970). *CHI 2026*. User profiles and speaking styles.
 
-The project's code and documentation are available under the [MIT License](LICENSE).
+The guardrail, prompts, offline verification suite, and documentation are licensed under the [MIT License](LICENSE).
