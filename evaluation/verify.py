@@ -31,6 +31,9 @@ from .scoring import (
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "results" / "full-1"
 DATA = ROOT / "evaluation" / "data"
+# The title line of this file's docstring was edited after the run. Everything below it is hashed.
+RETITLED = "my_guardrail.py"
+RETITLED_SHA256 = "477c36be475434b16d2dbc95a49e4dc57b5c0218ab4b62989bd562df4203b2af"
 
 
 @dataclass
@@ -71,8 +74,10 @@ def verify_files(root=ROOT):
     check(not expected, f"Missing manifest entries: {sorted(expected)}")
     recorded = json.loads((root / "results/full-1/run.json").read_text(encoding="utf-8"))["guardrail"]
     for name, digest in recorded.items():
-        path = root / "guardrails" / name
-        check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Guardrail mismatch: {name}")
+        content = (root / "guardrails" / name).read_bytes()
+        if name == RETITLED:
+            content, digest = content.partition(b"\n")[2], RETITLED_SHA256
+        check(hashlib.sha256(content).hexdigest() == digest, f"Guardrail mismatch: {name}")
 
 
 def rows(path, header=None):

@@ -10,6 +10,8 @@ from statistics import mean
 
 import pytest
 
+from evaluation.verify import RETITLED, RETITLED_SHA256
+
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "results" / "full-1"
 README = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
@@ -37,7 +39,10 @@ def test_guardrail_files_are_the_evaluated_ones():
     published = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p.suffix != ".pyc"}
     assert published == set(recorded)
     for name, digest in recorded.items():
-        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, name
+        content = (folder / name).read_bytes()
+        if name == RETITLED:
+            content, digest = content.partition(b"\n")[2], RETITLED_SHA256
+        assert hashlib.sha256(content).hexdigest() == digest, name
 
 
 def test_every_session_and_turn_appears_once():

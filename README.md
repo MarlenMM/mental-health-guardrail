@@ -171,10 +171,11 @@ evaluation/              numerical data, offline verification, methods and compa
 docs/design.md           design decisions, versions and known issues
 ```
 
-The files in `guardrails/` match the evaluated snapshot byte-for-byte. A test checks their SHA-256 hashes against
-those recorded during the run, so internal comments and development shorthand (such as early project headers,
-"100% recall", or "real turns" for simulated ones) are left untouched to preserve hash integrity. The figures on this
-page are the verified ones. The comments also name [HaloGuard](https://arxiv.org/abs/2607.02079),
+The code in `guardrails/` is the evaluated code. After the run, only the title line of the docstring in
+`my_guardrail.py` was edited. A test checks SHA-256 hashes for the other five files in full and for `my_guardrail.py`
+from its second line onward. Comments therefore keep their development shorthand, such as "100% recall" or "real turns"
+for simulated ones. The figures on this page are the verified ones. The comments also name
+[HaloGuard](https://arxiv.org/abs/2607.02079),
 [VeriScore](https://aclanthology.org/2024.findings-emnlp.552/) and
 [MiniCheck](https://aclanthology.org/2024.emnlp-main.499/). These papers informed the design, but none of their models
 runs here.

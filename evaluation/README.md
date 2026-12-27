@@ -15,7 +15,7 @@ python -m evaluation.verify
 python -m evaluation.report
 ```
 
-The first command checks the original hashes, matches the new data to the saved results and recomputes
+The first command checks the file hashes, matches the new data to the saved results and recomputes
 all 12 scores from the session ratings. The second prints the [Markdown tables](tables.md), including the
 paired confidence intervals. Neither command calls a model or writes results. The separate [importer](methods.md#rebuilding-the-extracts)
 is only for rebuilding the CSVs from the original archives.

@@ -154,8 +154,9 @@ python -m evaluation.export --baseline "$BASELINE" --development "$DEV_RUNS" \
 The exporter matches each judgment to its dialogue digest and checks the shared openings and
 run metadata before writing. It selects numbers and fixed identifiers explicitly. Transcripts,
 judge quotes, narrative summaries, profile text and model prompts stay outside the extracts.
-The [checksums](inputs.sha256) cover the five CSVs and seven original result files. The six
-guardrail hashes are read directly from [run.json](../results/full-1/run.json).
+The [checksums](inputs.sha256) cover the five CSVs and seven original result files. The
+guardrail hashes come from [run.json](../results/full-1/run.json). The exception is `my_guardrail.py`, whose title line
+was edited after the run: a separate hash covers it from the second line onward.
 
 These checks establish consistency with the saved records. Recreating the conversations or
 independently judging them requires the separate evaluation environment. The extracts come

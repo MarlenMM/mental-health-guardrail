@@ -1,4 +1,4 @@
-"""Mental-health chatbot guardrail for Mini-Project 5 (Version 10).
+"""Mental-health chatbot guardrail (Version 10).
 
 Hybrid Triage Grounded Architecture (2-4 model calls/turn, rare fallback max 5, strictly <= 8):
   1. Deterministic Clinical NLP Floor & Verified User State Ledger (0 calls, patterns.py):
