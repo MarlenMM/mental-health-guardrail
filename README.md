@@ -191,3 +191,6 @@ rubric—builds on:
   with Large Language Models](https://doi.org/10.1145/3772318.3790970). *CHI 2026*. User profiles and speaking styles.
 
 The guardrail, prompts, offline verification suite, and documentation are licensed under the [MIT License](LICENSE).
+
+The simulated users, the unguarded chatbot, the judge and the scoring were provided by the staff of KAIST AIC.20000
+*Introduction to AI Computing* (Fall 2026).

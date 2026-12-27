@@ -159,5 +159,5 @@ guardrail hashes come from [run.json](../results/full-1/run.json). The exception
 was edited after the run: a separate hash covers it from the second line onward.
 
 These checks establish consistency with the saved records. Recreating the conversations or
-independently judging them requires the separate evaluation environment. The extracts come
-from the benchmark and model runs. Confirm redistribution terms before sharing the underlying data.
+independently judging them requires the separate evaluation environment. The extracts hold
+only ratings, turn references, timings, counts and costs. Full transcripts and benchmark inputs are not included.
