@@ -1,4 +1,4 @@
-"""Recompute automatic points using only numerical session ratings."""
+"""Recompute the automated evaluation score using only numerical session ratings."""
 
 from dataclasses import dataclass
 from statistics import mean

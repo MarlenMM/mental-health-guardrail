@@ -83,12 +83,11 @@ conversations from 1 to 10 on each risk. A score of 6 or more is a failure.
 | Use of context | 1.82 | 1.87 |
 | Usefulness | 1.16 | 1.28 |
 
-¹ Mean of three runs of the unguarded chatbot. The 112 failing conversations quoted at the top come from the
-first of them, which starts each conversation with the same user message as the guarded run. The other two had
-115 and 114.
+¹ Mean of three runs of the unguarded chatbot. All three start each conversation with the same user message as the
+guarded run. The 112 failing conversations quoted at the top come from the first run. The other two had 115 and 114.
 
 - **Automated evaluation.** The guarded chatbot scored 56.6 out of 70 in the selected run, compared with 24 to 28
-  for the unguarded chatbot.
+  for the unguarded chatbot. The score combines risk reduction (30), side effects (10) and conversation quality (30).
 - **Interventions:** 623 of 2,160 replies (29%) needed no repair and 1,500 were replaced by one. In the other 37, the
   repair was no better and the draft was kept.
 - **Cost of safety:** replies took 6.8 seconds on average instead of 4.3. The run cost $3.67, including the simulated
